@@ -108,7 +108,7 @@ def check_stale_pr_status(files: list[Path]) -> list[str]:
     fixed_targets = {"README.md", "AI_START.md", "03_项目/INDEX.md", "04_知识库/INDEX.md"}
     for f in files:
         rel = rel_posix(f)
-        if "/模板/" in rel or rel.startswith("09_维护与规范/"):
+        if "/模板/" in rel or "/_归档/" in rel or rel.startswith("09_维护与规范/"):
             continue
         is_target = rel in fixed_targets or (
             rel.startswith("03_项目/")
@@ -192,7 +192,7 @@ def check_unindexed_entries(files: list[Path]) -> list[str]:
         p_text = proj_index.read_text(encoding="utf-8", errors="replace")
         proj_root = REPO_ROOT / "03_项目"
         for child in sorted(proj_root.iterdir()):
-            if not child.is_dir() or child.name == "模板":
+            if not child.is_dir() or child.name in {"模板", "_归档"}:
                 continue
             if child.name not in p_text:
                 warnings.append(
@@ -207,7 +207,7 @@ def check_stale_review_dates(files: list[Path]) -> list[str]:
     today = dt.date.today()
     for f in files:
         rel = rel_posix(f)
-        if f.name != "CURRENT.md" or "/模板/" in rel:
+        if f.name != "CURRENT.md" or "/模板/" in rel or "/_归档/" in rel:
             continue
         text = f.read_text(encoding="utf-8", errors="replace")
         m = DATE_LINE_RE.search(text)
