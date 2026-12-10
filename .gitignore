@@ -1,0 +1,21 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+~$*
+
+# Large binaries & raw media (keep outside Git; record pointers in 04_知识与收集/INBOX.md)
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.zip
+*.rar
+*.7z
+*.psd
+
+# Secrets (never commit)
+.env
+*.key
+*.pem
